@@ -35,6 +35,8 @@ class ExoPlayerView @JvmOverloads constructor(context: Context, attrs: Attribute
         setPadding(12, 4, 12, 4)
         visibility = View.GONE
     }
+    private var liveLabel: String? = null
+    private var showLiveBadge: Boolean = true
 
     private val playerView = PlayerView(context).apply {
         layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
@@ -209,13 +211,27 @@ class ExoPlayerView @JvmOverloads constructor(context: Context, attrs: Attribute
         playerView.isFocusable = focusable
     }
 
+    fun setShowLiveBadge(show: Boolean) {
+        showLiveBadge = show
+        if (!show) {
+            liveBadge.visibility = View.GONE
+        } else {
+            updateLiveUi()
+        }
+    }
+
+    fun setLiveLabel(label: String?) {
+        liveLabel = label
+        liveBadge.text = label ?: "LIVE"
+    }
+
     private fun updateLiveUi() {
         val player = playerView.player ?: return
         val isLive = player.isCurrentMediaItemLive
         val seekable = player.isCurrentMediaItemSeekable
 
         // Show/hide badge
-        liveBadge.visibility = if (isLive) View.VISIBLE else View.GONE
+        liveBadge.visibility = if (isLive && showLiveBadge) View.VISIBLE else View.GONE
 
         // Disable/enable scrubbing based on seekable
         val timeBar = playerView.findViewById<DefaultTimeBar?>(androidx.media3.ui.R.id.exo_progress)

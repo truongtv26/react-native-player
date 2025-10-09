@@ -58,6 +58,8 @@ class ReactExoplayerViewManager(private val config: ReactExoplayerConfig) : View
         private const val PROP_SHOW_NOTIFICATION_CONTROLS = "showNotificationControls"
         private const val PROP_DEBUG = "debug"
         private const val PROP_CONTROLS_STYLES = "controlsStyles"
+        private const val PROP_SHOWLIVEBADGE = "showLiveBadge"
+        private const val PROP_LIVELABEL = "liveLabel"
     }
 
     override fun getName(): String = REACT_CLASS
@@ -262,5 +264,15 @@ class ReactExoplayerViewManager(private val config: ReactExoplayerConfig) : View
     fun setControlsStyles(videoView: ReactExoplayerView, controlsStyles: ReadableMap?) {
         val controlsConfig = ControlsConfig.parse(controlsStyles)
         videoView.setControlsStyles(controlsConfig)
+    }
+
+    @ReactProp(name = PROP_SHOWLIVEBADGE, defaultBoolean = true)
+    fun setShowLiveBadge(view: ReactExoplayerView, show: Boolean) {
+        view.setShowLiveBadge(show)
+    }
+    
+    @ReactProp(name = PROP_LIVELABEL)
+    fun setLiveLabel(view: ReactExoplayerView, label: String?) {
+        view.setLiveLabel(label)
     }
 }

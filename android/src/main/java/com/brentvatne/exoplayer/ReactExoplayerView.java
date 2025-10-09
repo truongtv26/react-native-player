@@ -246,6 +246,8 @@ public class ReactExoplayerView extends FrameLayout implements
     protected boolean playInBackground = false;
     private boolean mReportBandwidth = false;
     private boolean controls = false;
+    private boolean showLiveBadge = true;
+    private String liveLabel = "LIVE";
 
     private boolean showNotificationControls = false;
     // \ End props
@@ -456,7 +458,7 @@ public class ReactExoplayerView extends FrameLayout implements
     private void updateControllerVisibility() {
         if (exoPlayerView == null) return;
             
-        exoPlayerView.setUseController(controls && !controlsConfig.getHideFullscreen());
+        exoPlayerView.setUseController(!controlsConfig.getHideFullscreen());
     }
 
     private void openSettings() {
@@ -2474,7 +2476,6 @@ public class ReactExoplayerView extends FrameLayout implements
                     rootView.getChildAt(i).setVisibility(rootViewChildrenOriginalVisibility.get(i));
                 }
                 addView(exoPlayerView, 0, layoutParams);
-                reLayoutControls();
             }
         }
     }
@@ -2738,4 +2739,19 @@ public class ReactExoplayerView extends FrameLayout implements
         controlsConfig = controlsStyles;
         refreshControlsStyles();
     }
+
+    public void setShowLiveBadge(boolean show) {
+        this.showLiveBadge = show;
+
+        if (exoPlayerView != null) {
+            exoPlayerView.setShowLiveBadge(show);
+        }
+    }
+
+     public void setLiveLabel(String label){
+        this.liveLabel = label;
+        if (exoPlayerView != null) {
+            exoPlayerView.setLiveLabel(label);
+        }
+     } 
 }
